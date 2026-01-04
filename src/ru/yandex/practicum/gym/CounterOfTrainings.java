@@ -4,7 +4,7 @@ public class CounterOfTrainings implements Comparable<CounterOfTrainings> {
     private final Coach coach;
     private final Integer countOfTrainings;
 
-    public CounterOfTrainings(Coach coach, Integer countOfTrainings ) {
+    public CounterOfTrainings(Coach coach, Integer countOfTrainings) {
         this.coach = coach;
         this.countOfTrainings = countOfTrainings;
     }

@@ -117,59 +117,59 @@ public class TimetableTest {
         Assertions.assertEquals(tuesdayTime1530List.size(), 2);
     }
 
-   @Test
-   void getCountByCoaches() {
-       Timetable timetable = new Timetable();
+    @Test
+    void getCountByCoaches() {
+        Timetable timetable = new Timetable();
 
-       Coach coach = new Coach("Васильев", "Николай", "Сергеевич");
-       Group groupAdult = new Group("Акробатика для взрослых", Age.ADULT, 90);
-       TrainingSession thursdayAdultTrainingSession = new TrainingSession(groupAdult, coach,
-               DayOfWeek.THURSDAY, new TimeOfDay(20, 0));
-       timetable.addNewTrainingSession(thursdayAdultTrainingSession);
-       Group groupChild = new Group("Акробатика для детей", Age.CHILD, 60);
-       TrainingSession mondayChildTrainingSession = new TrainingSession(groupChild, coach,
-               DayOfWeek.MONDAY, new TimeOfDay(13, 0));
-       TrainingSession thursdayChildTrainingSession = new TrainingSession(groupChild, coach,
-               DayOfWeek.THURSDAY, new TimeOfDay(13, 0));
-       TrainingSession saturdayChildTrainingSession = new TrainingSession(groupChild, coach,
-               DayOfWeek.SATURDAY, new TimeOfDay(10, 0));
-       timetable.addNewTrainingSession(mondayChildTrainingSession);
-       timetable.addNewTrainingSession(thursdayChildTrainingSession);
-       timetable.addNewTrainingSession(saturdayChildTrainingSession);
+        Coach coach = new Coach("Васильев", "Николай", "Сергеевич");
+        Group groupAdult = new Group("Акробатика для взрослых", Age.ADULT, 90);
+        TrainingSession thursdayAdultTrainingSession = new TrainingSession(groupAdult, coach,
+                DayOfWeek.THURSDAY, new TimeOfDay(20, 0));
+        timetable.addNewTrainingSession(thursdayAdultTrainingSession);
+        Group groupChild = new Group("Акробатика для детей", Age.CHILD, 60);
+        TrainingSession mondayChildTrainingSession = new TrainingSession(groupChild, coach,
+                DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+        TrainingSession thursdayChildTrainingSession = new TrainingSession(groupChild, coach,
+                DayOfWeek.THURSDAY, new TimeOfDay(13, 0));
+        TrainingSession saturdayChildTrainingSession = new TrainingSession(groupChild, coach,
+                DayOfWeek.SATURDAY, new TimeOfDay(10, 0));
+        timetable.addNewTrainingSession(mondayChildTrainingSession);
+        timetable.addNewTrainingSession(thursdayChildTrainingSession);
+        timetable.addNewTrainingSession(saturdayChildTrainingSession);
 
-       Coach coachIvanov = new Coach("Иванов", "Иван", "Иванович");
-       Group groupAdultIvanov = new Group("Акробатика для взрослых", Age.ADULT, 90);
-       TrainingSession thursdayAdultTrainingSessionIvanov = new TrainingSession(groupAdultIvanov, coachIvanov,
-               DayOfWeek.THURSDAY, new TimeOfDay(20, 0));
-       timetable.addNewTrainingSession(thursdayAdultTrainingSessionIvanov);
-       Group groupChildIvanov = new Group("Акробатика для детей", Age.CHILD, 60);
-       TrainingSession mondayChildTrainingSessionIvanov = new TrainingSession(groupChildIvanov, coachIvanov,
-               DayOfWeek.MONDAY, new TimeOfDay(13, 0));
-       TrainingSession thursdayChildTrainingSessionIvanov = new TrainingSession(groupChildIvanov, coachIvanov,
-               DayOfWeek.THURSDAY, new TimeOfDay(13, 0));
-       timetable.addNewTrainingSession(mondayChildTrainingSessionIvanov);
-       timetable.addNewTrainingSession(thursdayChildTrainingSessionIvanov);
+        Coach coachIvanov = new Coach("Иванов", "Иван", "Иванович");
+        Group groupAdultIvanov = new Group("Акробатика для взрослых", Age.ADULT, 90);
+        TrainingSession thursdayAdultTrainingSessionIvanov = new TrainingSession(groupAdultIvanov, coachIvanov,
+                DayOfWeek.THURSDAY, new TimeOfDay(20, 0));
+        timetable.addNewTrainingSession(thursdayAdultTrainingSessionIvanov);
+        Group groupChildIvanov = new Group("Акробатика для детей", Age.CHILD, 60);
+        TrainingSession mondayChildTrainingSessionIvanov = new TrainingSession(groupChildIvanov, coachIvanov,
+                DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+        TrainingSession thursdayChildTrainingSessionIvanov = new TrainingSession(groupChildIvanov, coachIvanov,
+                DayOfWeek.THURSDAY, new TimeOfDay(13, 0));
+        timetable.addNewTrainingSession(mondayChildTrainingSessionIvanov);
+        timetable.addNewTrainingSession(thursdayChildTrainingSessionIvanov);
 
-       Coach coachPetrov = new Coach("Петров", "Петр", "Петрович");
-       Group groupAdultPetrov = new Group("Акробатика для взрослых", Age.ADULT, 90);
-       TrainingSession thursdayAdultTrainingSessionPetrov = new TrainingSession(groupAdultPetrov, coachPetrov,
-               DayOfWeek.THURSDAY, new TimeOfDay(20, 0));
-       timetable.addNewTrainingSession(thursdayAdultTrainingSessionPetrov);
-       Group groupChildPetrov = new Group("Акробатика для детей", Age.CHILD, 60);
-       TrainingSession mondayChildTrainingSessionPetrov = new TrainingSession(groupChildPetrov, coachPetrov,
-               DayOfWeek.MONDAY, new TimeOfDay(13, 0));
-       timetable.addNewTrainingSession(mondayChildTrainingSessionPetrov);
+        Coach coachPetrov = new Coach("Петров", "Петр", "Петрович");
+        Group groupAdultPetrov = new Group("Акробатика для взрослых", Age.ADULT, 90);
+        TrainingSession thursdayAdultTrainingSessionPetrov = new TrainingSession(groupAdultPetrov, coachPetrov,
+                DayOfWeek.THURSDAY, new TimeOfDay(20, 0));
+        timetable.addNewTrainingSession(thursdayAdultTrainingSessionPetrov);
+        Group groupChildPetrov = new Group("Акробатика для детей", Age.CHILD, 60);
+        TrainingSession mondayChildTrainingSessionPetrov = new TrainingSession(groupChildPetrov, coachPetrov,
+                DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+        timetable.addNewTrainingSession(mondayChildTrainingSessionPetrov);
 
-       ArrayList<CounterOfTrainings> countByCoaches = timetable.getCountByCoaches();
-       System.out.println(countByCoaches);
+        ArrayList<CounterOfTrainings> countByCoaches = timetable.getCountByCoaches();
+        System.out.println(countByCoaches);
 
-       Assertions.assertEquals(countByCoaches.getFirst().getCountOfTrainings(), 4);
-       Assertions.assertEquals(countByCoaches.getLast().getCountOfTrainings(), 2);
-       Assertions.assertEquals(countByCoaches.get(1).getCountOfTrainings(), 3);
+        Assertions.assertEquals(countByCoaches.getFirst().getCountOfTrainings(), 4);
+        Assertions.assertEquals(countByCoaches.getLast().getCountOfTrainings(), 2);
+        Assertions.assertEquals(countByCoaches.get(1).getCountOfTrainings(), 3);
 
-       Assertions.assertEquals(countByCoaches.getFirst().getCoach().getSurname(), "Васильев");
-       Assertions.assertEquals(countByCoaches.get(1).getCoach().getSurname(), "Иванов");
-       Assertions.assertEquals(countByCoaches.getLast().getCoach().getSurname(), "Петров");
+        Assertions.assertEquals(countByCoaches.getFirst().getCoach().getSurname(), "Васильев");
+        Assertions.assertEquals(countByCoaches.get(1).getCoach().getSurname(), "Иванов");
+        Assertions.assertEquals(countByCoaches.getLast().getCoach().getSurname(), "Петров");
 
-   }
+    }
 }
